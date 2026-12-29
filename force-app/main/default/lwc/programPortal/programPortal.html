@@ -1,0 +1,19 @@
+<template>
+    <template lwc:if={saving}><lightning-spinner alternative-text="Saving"></lightning-spinner></template>
+    <lightning-card title="Open Programs">
+        <template for:each={programs.data} for:item="p">
+            <div key={p.Id} class="slds-var-p-around_small">
+                <b>{p.Name}</b> | <lightning-formatted-date-time value={p.Program_Date__c} time-zone="UTC"></lightning-formatted-date-time>
+                | Seats left: {p.Seats_Left__c}
+                <lightning-button class="slds-var-m-left_small" label="Register" data-id={p.Id} onclick={register} disabled={saving}></lightning-button>
+            </div>
+        </template>
+    </lightning-card>
+    <lightning-card title="My Registrations">
+        <template for:each={mine.data} for:item="r">
+            <div key={r.Id} class="slds-var-p-around_small">
+                <b>{r.Program__r.Name}</b> | <lightning-formatted-date-time value={r.Program__r.Program_Date__c} time-zone="UTC"></lightning-formatted-date-time>
+            </div>
+        </template>
+    </lightning-card>
+</template>
