@@ -21,4 +21,11 @@
         <shortDescription>Error: no seats left</shortDescription>
         <value>This program is full</value>
     </labels>
+    <labels>
+        <fullName>REG_Cancel_Not_Allowed</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Error: cannot cancel</shortDescription>
+        <value>You can only cancel your own active registration</value>
+    </labels>
 </CustomLabels>

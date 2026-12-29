@@ -13,6 +13,7 @@
         <template for:each={mine.data} for:item="r">
             <div key={r.Id} class="slds-var-p-around_small">
                 <b>{r.Program__r.Name}</b> | <lightning-formatted-date-time value={r.Program__r.Program_Date__c} time-zone="UTC"></lightning-formatted-date-time>
+                <lightning-button class="slds-var-m-left_small" label="Cancel" data-id={r.Id} onclick={cancel} disabled={saving}></lightning-button>
             </div>
         </template>
     </lightning-card>

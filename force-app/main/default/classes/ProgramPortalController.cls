@@ -32,6 +32,21 @@ public with sharing class ProgramPortalController {
         }
     }
 
+    @AuraEnabled
+    public static void cancelMyRegistration(Id registrationId) {
+        Id contactId = myContactId();
+        List<Program_Registration__c> rows = [SELECT Id FROM Program_Registration__c
+            WHERE Id = :registrationId AND Contact__c = :contactId
+            AND Status__c = 'Registered' WITH USER_MODE];
+        if (contactId == null || rows.isEmpty()) throw clean(System.Label.REG_Cancel_Not_Allowed);
+        rows[0].Status__c = 'Cancelled';
+        try {
+            update as user rows;
+        } catch (DmlException e) {
+            throw clean(e.getDmlMessage(0));
+        }
+    }
+
     private static AuraHandledException clean(String message) {
         AuraHandledException ex = new AuraHandledException(message);
         ex.setMessage(message);
