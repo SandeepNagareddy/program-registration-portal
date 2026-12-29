@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>REG_Duplicate</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Error: already registered</shortDescription>
+        <value>You are already registered for this program</value>
+    </labels>
+    <labels>
+        <fullName>REG_Program_Cancelled</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Error: program is cancelled</shortDescription>
+        <value>This program has been cancelled.</value>
+    </labels>
+    <labels>
+        <fullName>REG_Program_Full</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Error: no seats left</shortDescription>
+        <value>This program is full</value>
+    </labels>
+</CustomLabels>
